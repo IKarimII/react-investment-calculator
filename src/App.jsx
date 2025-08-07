@@ -6,7 +6,7 @@ import ResultTable from "./components/ResultTable.jsx";
 
 function App() {
 
-  const [values, setValues] = useState({initial:null , annual: null, expected: null, duration: null });
+  const [values, setValues] = useState({initial:null , annual: null, expected: null, duration: 1 });
 
   let calculateTable = true;
       
@@ -22,11 +22,13 @@ function App() {
   function handleInput(type, event) {
       setValues(prev => ({...prev, [type]: Number(event.target.value) }));
     }
+    const inputIsValid = values.duration > 0;
   return (
     <>
     <Header/>
     <UserInput values={values} handleInput={handleInput}/>
-    <ResultTable annualData={results} values={values} />
+    {!inputIsValid && <p className="center">Please enter a valid duration greater than 0</p>}
+    {inputIsValid && <ResultTable annualData={results} values={values} />}
     </>
   )
 };
